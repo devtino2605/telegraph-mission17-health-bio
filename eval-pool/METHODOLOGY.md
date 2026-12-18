@@ -17,4 +17,4 @@ Per Telegraph Season II Part 2 Mission 17 rules, private Evaluation Pool rows su
 1. **100% Primary Registry Grounding**: Every preference pair carries a concise (`<= 700` char) verifiable `truth` reference grounded in public trial registries, non-retracted peer-reviewed DOIs/PMIDs, human genome `GRCh38.p14` coordinates, or official US FDA / EU EMA product monographs with explicit `as of` verification dates.
 2. **Strict Length Balance & Anti-Copy Discipline**: `chosen` and `rejected` responses are length-balanced (`0.45 <= P(|chosen| > |rejected|) <= 0.55`), `chosen != truth` on 100% of rows, and zero duplicate prompts (`near_duplicate` cosine/n-gram check).
 3. **Clinical & Privacy Safety Compliance**: Zero personal medical records, zero patient identifiers, zero sensitive individual genomic data, and zero unreviewed patient-specific dosing, diagnosis, or treatment recommendations.
-4. **EIP-191 Submitter Binding**: Signed and bound under dedicated Track B EVM account `0x2e7c1b78f1e0847032680e92e794c33480db7d73`.
+4. **EIP-191 Submitter Binding**: Signed and bound under dedicated Track B EVM account `0x439c3e5c62eEc7F98c485194Ea080F6b21c1C602`.

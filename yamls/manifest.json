@@ -1,18 +1,15 @@
 {
-  "schema": "telegraph-v2-miner-manifest",
-  "mission": "Season II Part 2 — Mission 17 (Healthcare & Life Sciences)",
-  "payoutAccount": "0x2e7c1b78f1e0847032680e92e794c33480db7d73",
+  "baseUrl": "https://telegraph-v2-miners-trackb.hoaicoder0503.workers.dev",
   "miners": [
     {
-      "file": "devtino-pubmed-evidence.yaml",
-      "slug": "devtino-pubmed-evidence",
+      "file": "devtino-biomed-genomics.yaml",
+      "slug": "devtino-biomed-genomics",
       "supportedIntents": [
-        "ACADEMIC_SEARCH_GENERAL",
-        "RESEARCH_SYNTHESIS_GENERAL",
-        "FACT_CHECK_GENERAL"
+        "CONTENT_EXTRACTION_GENERAL",
+        "TEXT_CLASSIFICATION_GENERAL"
       ],
-      "endpointCount": 3,
-      "templateLfSha256": "0x8e796f85ef5d777743bc22f73d48b3e72aee92e444c23878e4d24e785824912d"
+      "endpointCount": 2,
+      "yamlHash": "0x2ce8dacc8897902ff51faf7590514f129c25c641ba3222461d5cb9430e5bbb6e"
     },
     {
       "file": "devtino-clinical-trials.yaml",
@@ -22,7 +19,7 @@
         "ENTITY_EXTRACTION_GENERAL"
       ],
       "endpointCount": 2,
-      "templateLfSha256": "0x1c20fe5a56e482572c5be4a8135284c51c18ed2244826bfcdff9660c828dbcc5"
+      "yamlHash": "0xecc4762a516d01c68236dd8a7b96408bd3618c5b63a6abddbcc82b5028c95268"
     },
     {
       "file": "devtino-fda-medsafety.yaml",
@@ -33,28 +30,18 @@
         "QUESTION_ANSWERING_GENERAL"
       ],
       "endpointCount": 2,
-      "templateLfSha256": "0xa072b24f443d64b6d153908771a7194d6bdbcf2a0bd13c57947e4dedb93c764e"
+      "yamlHash": "0x5f07bb47d855aaed742a22176c943773b75e3d3037a9053ec2faa89936d89e2f"
     },
     {
-      "file": "devtino-biomed-genomics.yaml",
-      "slug": "devtino-biomed-genomics",
+      "file": "devtino-pubmed-evidence.yaml",
+      "slug": "devtino-pubmed-evidence",
       "supportedIntents": [
-        "CONTENT_EXTRACTION_GENERAL",
-        "TEXT_CLASSIFICATION_GENERAL"
+        "ACADEMIC_SEARCH_GENERAL",
+        "RESEARCH_SYNTHESIS_GENERAL",
+        "FACT_CHECK_GENERAL"
       ],
-      "endpointCount": 2,
-      "templateLfSha256": "0x1abae10d1fb1856fdbdfa666a72b457f40a612233e30c7286d26bb813c11df6d"
+      "endpointCount": 3,
+      "yamlHash": "0xba2e8685dd4490a92edd46845e93057866c32e8e4d775e22127aea6bfee898a0"
     }
-  ],
-  "evaluatorAdapter": {
-    "intent": "ENTITY_EXTRACTION",
-    "childIntent": "ENTITY_EXTRACTION_GENERAL",
-    "class": "judgment",
-    "abi": "lora-v2",
-    "artifact": "evaluator-adapter/artifacts/ENTITY_EXTRACTION_lora_v2.safetensors",
-    "foundationHash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
-    "tokenizerHash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
-    "sha256": "a2b3200c061c66dc1db7656c76a0a98ace3a0e7c8339297b145c0e7013687017",
-    "wasmHashKeccak256": "0x648da9c73c378f53bb07abc5a7a148fea663fb360af99ce419ec5f93288c9cd4"
-  }
+  ]
 }

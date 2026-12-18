@@ -5,7 +5,7 @@ protocol: generic
 name: "Devtino Mission 17 Official US/EU Medicine Label, LASA Guard & Public Diagnostic Directory Oracle"
 description: >
   Compares official US FDA DailyMed SPL and EU EMA SmPC medicine monographs (indications, contraindications, boxed warnings, label revision dates), enforces ISMP look-alike/sound-alike (LASA) and salt/release disambiguation, summarizes public diagnostic facility accreditation evidence, and blocks personal prescribing advice.
-base_url: "${MINER_BASE_URL}"
+base_url: "https://telegraph-v2-miners-trackb.hoaicoder0503.workers.dev"
 
 auth:
   type: none

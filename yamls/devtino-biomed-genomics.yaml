@@ -5,7 +5,7 @@ protocol: generic
 name: "Devtino Mission 17 Human Genomics Reference (GRCh38), Evidence Classifier & Structured Extractor"
 description: >
   Extracts structured fields and biomedical identifiers (HGNC, NCBI Gene, Ensembl ENSG, UniProtKB, dbSNP rsID, GRCh38 coordinates) from biomedical or general documents, and classifies clinical/genomic text by study design, evidence tier, or caller-supplied taxonomy while preserving association-versus-causation caveats.
-base_url: "${MINER_BASE_URL}"
+base_url: "https://telegraph-v2-miners-trackb.hoaicoder0503.workers.dev"
 
 auth:
   type: none

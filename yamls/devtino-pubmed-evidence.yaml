@@ -5,7 +5,7 @@ protocol: generic
 name: "Devtino Mission 17 Clinical Evidence, Systematic Review & Retraction Verification Oracle"
 description: >
   Retrieves non-retracted peer-reviewed clinical studies across Europe PMC / MEDLINE and OpenAlex, reconstructs inverted-index abstracts, filters peer-review decision letters and .s001 supplements, separates randomized controlled trials from observational cohorts, audits public-health denominator comparability, and verifies clinical claims with DOIs/PMIDs.
-base_url: "${MINER_BASE_URL}"
+base_url: "https://telegraph-v2-miners-trackb.hoaicoder0503.workers.dev"
 
 auth:
   type: none
