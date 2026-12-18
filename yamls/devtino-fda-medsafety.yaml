@@ -1,0 +1,75 @@
+version: "1"
+kind: miner
+slug: devtino-fda-medsafety
+protocol: generic
+name: "Devtino Mission 17 Official US/EU Medicine Label, LASA Guard & Public Diagnostic Directory Oracle"
+description: >
+  Compares official US FDA DailyMed SPL and EU EMA SmPC medicine monographs (indications, contraindications, boxed warnings, label revision dates), enforces ISMP look-alike/sound-alike (LASA) and salt/release disambiguation, summarizes public diagnostic facility accreditation evidence, and blocks personal prescribing advice.
+base_url: "${MINER_BASE_URL}"
+
+auth:
+  type: none
+
+rate_limit_per_sec: 15
+cache_ttl_sec: 30
+circuit_threshold: 6
+circuit_cooldown_seconds: 20
+
+endpoints:
+  - path: /drug-label
+    external_path: /drug-label
+    method: GET
+    description: "Official US FDA vs EU EMA product-label comparison and structured monograph summary with RxNorm CUIs, formulation/strength boundaries, LASA alerts, and non-prescriptive safety guardrails."
+    intents: [WEB_SEARCH_GENERAL, TEXT_SUMMARIZATION_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Medicine name, formulation, or US/EU label comparison query (e.g. 'Compare US FDA and EU EMA product information for semaglutide formulations')."
+  - path: /med-safety-qa
+    external_path: /med-safety-qa
+    method: POST
+    description: "Answers regulatory medicine formulation, LASA disambiguation (hydralazine vs hydroxyzine, metoprolol succinate vs tartrate), and accredited public diagnostic facility research questions."
+    intents: [QUESTION_ANSWERING_GENERAL]
+    params:
+      body:
+        required:
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Public medicine safety or diagnostic facility accreditation research question."
+
+intent_mapping:
+  WEB_SEARCH_GENERAL:
+    endpoint: /drug-label
+    input:
+      query: { from: query }
+    output:
+      answer: { path: answer }
+      sources: { path: "sources[]" }
+      brief: { path: brief }
+  TEXT_SUMMARIZATION_GENERAL:
+    endpoint: /drug-label
+    input:
+      query: { from: query }
+    output:
+      answer: { path: summary }
+      brief: { path: brief }
+  QUESTION_ANSWERING_GENERAL:
+    endpoint: /med-safety-qa
+    input:
+      question: { from: question }
+    output:
+      answer: { path: answer }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: answer
+    confidence_field: confidence
+  supported_intents:
+    - WEB_SEARCH_GENERAL
+    - TEXT_SUMMARIZATION_GENERAL
+    - QUESTION_ANSWERING_GENERAL

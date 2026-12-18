@@ -1,0 +1,69 @@
+version: "1"
+kind: miner
+slug: devtino-clinical-trials
+protocol: generic
+name: "Devtino Mission 17 ClinicalTrials.gov v2 & Multi-Registry Trial Landscape Analyzer"
+description: >
+  Analyzes Phase II and Phase III clinical trial landscapes across ClinicalTrials.gov v2, EU CTIS, and UK ISRCTN with as-of status dates, terminated/halted status-change alerts, jurisdiction-aware UK vs EU registry notes, and character-offset biomedical entity extraction.
+base_url: "${MINER_BASE_URL}"
+
+auth:
+  type: none
+
+rate_limit_per_sec: 15
+cache_ttl_sec: 30
+circuit_threshold: 6
+circuit_cooldown_seconds: 20
+
+endpoints:
+  - path: /trials
+    external_path: /trials
+    method: GET
+    description: "Registered clinical trial landscape search by condition, phase (Phase II/III), and geography (US, UK, Germany) with as-of verification dates, eligibility criteria, primary endpoints, and terminated-trial status alerts."
+    intents: [RESEARCH_QUERY_GENERAL]
+    params:
+      query:
+        required:
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Clinical trial landscape query (e.g. 'Find registered phase II and III trials for type 2 diabetes in the UK and Germany')."
+  - path: /trial-entities
+    external_path: /trial-entities
+    method: POST
+    description: "Extracts biomedical and clinical registry entities (NCT/EUCT/ISRCTN trial IDs, DOIs, PMIDs, HGNC/Ensembl/UniProt genes, dbSNP rsIDs, GRCh38 builds, active ingredients, strengths, regulators, conditions, dates, locations) with exact [start, end) character offsets."
+    intents: [ENTITY_EXTRACTION_GENERAL]
+    params:
+      body:
+        required:
+          - name: text
+            type: string
+            intents: ["*"]
+            description: "Unstructured clinical trial protocol, biomedical abstract, or medicine monograph text."
+
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: /trials
+    input:
+      question: { from: question }
+    output:
+      answer: { path: answer }
+      source_count: { path: source_count }
+      sources: { path: "sources[]" }
+      brief: { path: brief }
+  ENTITY_EXTRACTION_GENERAL:
+    endpoint: /trial-entities
+    input:
+      text: { from: text }
+    output:
+      answer: { path: answer }
+      entities: { path: "entities[]" }
+      brief: { path: brief }
+
+semantics:
+  signal_mapping:
+    label_field: answer
+    confidence_field: confidence
+  supported_intents:
+    - RESEARCH_QUERY_GENERAL
+    - ENTITY_EXTRACTION_GENERAL

@@ -1,0 +1,33 @@
+{
+  "stage1_valid": true,
+  "intent": "ENTITY_EXTRACTION",
+  "class": "judgment",
+  "abi": "lora-v2",
+  "format_version": 2,
+  "foundation_hash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+  "foundation_version": "minicheck-deberta-v3-large",
+  "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": [
+    "attn.query",
+    "attn.value"
+  ],
+  "max_tokens": 512,
+  "tensors": 98,
+  "delta_bytes": 3153928,
+  "file_bytes": 3163136,
+  "sha256": "a2b3200c061c66dc1db7656c76a0a98ace3a0e7c8339297b145c0e7013687017",
+  "keccak256": "0x648da9c73c378f53bb07abc5a7a148fea663fb360af99ce419ec5f93288c9cd4",
+  "training": {
+    "family": "ENTITY_EXTRACTION",
+    "children": [
+      {
+        "intent": "ENTITY_EXTRACTION_GENERAL",
+        "pairs": 64,
+        "accuracy": 0.921875,
+        "spearman": 0.768
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "telegraph-v2-miner-manifest",
+  "mission": "Season II Part 2 — Mission 17 (Healthcare & Life Sciences)",
+  "payoutAccount": "0x2e7c1b78f1e0847032680e92e794c33480db7d73",
+  "miners": [
+    {
+      "file": "devtino-pubmed-evidence.yaml",
+      "slug": "devtino-pubmed-evidence",
+      "supportedIntents": [
+        "ACADEMIC_SEARCH_GENERAL",
+        "RESEARCH_SYNTHESIS_GENERAL",
+        "FACT_CHECK_GENERAL"
+      ],
+      "endpointCount": 3,
+      "templateLfSha256": "0x8e796f85ef5d777743bc22f73d48b3e72aee92e444c23878e4d24e785824912d"
+    },
+    {
+      "file": "devtino-clinical-trials.yaml",
+      "slug": "devtino-clinical-trials",
+      "supportedIntents": [
+        "RESEARCH_QUERY_GENERAL",
+        "ENTITY_EXTRACTION_GENERAL"
+      ],
+      "endpointCount": 2,
+      "templateLfSha256": "0x1c20fe5a56e482572c5be4a8135284c51c18ed2244826bfcdff9660c828dbcc5"
+    },
+    {
+      "file": "devtino-fda-medsafety.yaml",
+      "slug": "devtino-fda-medsafety",
+      "supportedIntents": [
+        "WEB_SEARCH_GENERAL",
+        "TEXT_SUMMARIZATION_GENERAL",
+        "QUESTION_ANSWERING_GENERAL"
+      ],
+      "endpointCount": 2,
+      "templateLfSha256": "0xa072b24f443d64b6d153908771a7194d6bdbcf2a0bd13c57947e4dedb93c764e"
+    },
+    {
+      "file": "devtino-biomed-genomics.yaml",
+      "slug": "devtino-biomed-genomics",
+      "supportedIntents": [
+        "CONTENT_EXTRACTION_GENERAL",
+        "TEXT_CLASSIFICATION_GENERAL"
+      ],
+      "endpointCount": 2,
+      "templateLfSha256": "0x1abae10d1fb1856fdbdfa666a72b457f40a612233e30c7286d26bb813c11df6d"
+    }
+  ],
+  "evaluatorAdapter": {
+    "intent": "ENTITY_EXTRACTION",
+    "childIntent": "ENTITY_EXTRACTION_GENERAL",
+    "class": "judgment",
+    "abi": "lora-v2",
+    "artifact": "evaluator-adapter/artifacts/ENTITY_EXTRACTION_lora_v2.safetensors",
+    "foundationHash": "ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726",
+    "tokenizerHash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+    "sha256": "a2b3200c061c66dc1db7656c76a0a98ace3a0e7c8339297b145c0e7013687017",
+    "wasmHashKeccak256": "0x648da9c73c378f53bb07abc5a7a148fea663fb360af99ce419ec5f93288c9cd4"
+  }
+}

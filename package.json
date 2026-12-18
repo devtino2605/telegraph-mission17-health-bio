@@ -1,0 +1,20 @@
+{
+  "name": "telegraph-mission17-health-bio",
+  "version": "2.0.0",
+  "description": "Telegraph Protocol Season II Part 2 — Mission 17 (Healthcare & Life Sciences) V2 Miners, Closed-World V2 YAML Schema Validator, ENTITY_EXTRACTION lora-v2 Evaluator Adapter, and Zero-Leakage Evaluation Pool Suite",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:runnable": "node evaluator-adapter/runnable-server.mjs",
+    "validate:yamls": "node src/validators/yaml-v2-validator.mjs --dir yamls",
+    "build:adapter": "node evaluator-adapter/lora-v2-package.mjs --build",
+    "verify:adapter": "python evaluator-adapter/validate_lora_v2.py --package evaluator-adapter/artifacts/ENTITY_EXTRACTION_lora_v2.safetensors --manifest evaluator-adapter/foundation-meta/foundation.json --intent ENTITY_EXTRACTION --class judgment",
+    "render:yamls": "node scripts/render-yamls.mjs",
+    "test": "node --test tests/mission17.test.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "viem": "^2.21.0"
+  }
+}

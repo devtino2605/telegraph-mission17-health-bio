@@ -1,0 +1,107 @@
+version: "1"
+kind: miner
+slug: devtino-pubmed-evidence
+protocol: generic
+name: "Devtino Mission 17 Clinical Evidence, Systematic Review & Retraction Verification Oracle"
+description: >
+  Retrieves non-retracted peer-reviewed clinical studies across Europe PMC / MEDLINE and OpenAlex, reconstructs inverted-index abstracts, filters peer-review decision letters and .s001 supplements, separates randomized controlled trials from observational cohorts, audits public-health denominator comparability, and verifies clinical claims with DOIs/PMIDs.
+base_url: "${MINER_BASE_URL}"
+
+auth:
+  type: none
+
+rate_limit_per_sec: 15
+cache_ttl_sec: 30
+circuit_threshold: 6
+circuit_cooldown_seconds: 20
+
+endpoints:
+  - path: /clinical-papers
+    external_path: /clinical-papers
+    method: GET
+    description: "Clinical publication search across Europe PMC and OpenAlex with retraction exclusion, RCT vs observational study-design classification, temporal filtering, and supplement exclusion."
+    intents: [ACADEMIC_SEARCH_GENERAL]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: "Clinical research or intervention comparison query (e.g. 'randomized trials comparing tirzepatide and semaglutide in adults with type 2 diabetes')."
+        optional:
+          - name: year_from
+            type: integer
+            intents: ["*"]
+            description: "Minimum publication year inclusive."
+          - name: year_to
+            type: integer
+            intents: ["*"]
+            description: "Maximum publication year inclusive."
+  - path: /evidence-synthesis
+    external_path: /evidence-synthesis
+    method: GET
+    description: "Multi-study clinical evidence synthesis preserving studied population, comparator doses, primary endpoints, confidence intervals, retraction safeguards, and observational-vs-causal boundaries."
+    intents: [RESEARCH_SYNTHESIS_GENERAL]
+    params:
+      query:
+        required:
+          - name: question
+            type: string
+            intents: ["*"]
+            description: "Clinical or public-health synthesis question requiring multi-study DOI/PMID evidence."
+        optional:
+          - name: year_from
+            type: integer
+            intents: ["*"]
+            description: "Optional minimum publication year filter."
+  - path: /clinical-claim-check
+    external_path: /clinical-claim-check
+    method: GET
+    description: "Verifies biomedical and public-health claims against non-retracted trials, flags retracted citations and observational-vs-RCT conflation, and checks public-health incidence denominator comparability."
+    intents: [FACT_CHECK_GENERAL]
+    params:
+      query:
+        required:
+          - name: claim
+            type: string
+            intents: ["*"]
+            description: "Specific falsifiable clinical, regulatory, or public-health claim to verify."
+
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /clinical-papers
+    input:
+      query: { from: query }
+    output:
+      answer: { path: answer }
+      paper_titles: { path: "paper_titles[]" }
+      dois: { path: "dois[]" }
+      total_matches: { path: total_matches }
+      brief: { path: brief }
+  RESEARCH_SYNTHESIS_GENERAL:
+    endpoint: /evidence-synthesis
+    input:
+      question: { from: question }
+    output:
+      answer: { path: answer }
+      source_count: { path: source_count }
+      sources: { path: "sources[]" }
+      brief: { path: brief }
+  FACT_CHECK_GENERAL:
+    endpoint: /clinical-claim-check
+    input:
+      claim: { from: claim }
+    output:
+      claim: { path: claim }
+      verdict: { path: verdict }
+      reasoning: { path: reasoning }
+      sources: { path: "sources[]" }
+
+semantics:
+  signal_mapping:
+    label_field: answer
+    confidence_field: confidence
+  supported_intents:
+    - ACADEMIC_SEARCH_GENERAL
+    - RESEARCH_SYNTHESIS_GENERAL
+    - FACT_CHECK_GENERAL

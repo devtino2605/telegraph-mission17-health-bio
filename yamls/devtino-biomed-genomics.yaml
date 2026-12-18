@@ -1,0 +1,82 @@
+version: "1"
+kind: miner
+slug: devtino-biomed-genomics
+protocol: generic
+name: "Devtino Mission 17 Human Genomics Reference (GRCh38), Evidence Classifier & Structured Extractor"
+description: >
+  Extracts structured fields and biomedical identifiers (HGNC, NCBI Gene, Ensembl ENSG, UniProtKB, dbSNP rsID, GRCh38 coordinates) from biomedical or general documents, and classifies clinical/genomic text by study design, evidence tier, or caller-supplied taxonomy while preserving association-versus-causation caveats.
+base_url: "${MINER_BASE_URL}"
+
+auth:
+  type: none
+
+rate_limit_per_sec: 15
+cache_ttl_sec: 30
+circuit_threshold: 6
+circuit_cooldown_seconds: 20
+
+endpoints:
+  - path: /biomed-extract
+    external_path: /biomed-extract
+    method: POST
+    description: "Dual biomedical and general-document structured field & entity extractor supporting arbitrary caller-requested fields alongside GRCh38 gene/variant provenance."
+    intents: [CONTENT_EXTRACTION_GENERAL]
+    params:
+      body:
+        required:
+          - name: content
+            type: string
+            intents: ["*"]
+            description: "Source document, clinical abstract, medicine label, or structured record text to extract from."
+        optional:
+          - name: fields
+            type: string
+            intents: ["*"]
+            description: "Comma-separated list of fields to extract."
+  - path: /gene-discovery
+    external_path: /gene-discovery
+    method: GET
+    description: "Classifies clinical, genomic, or general text into caller-supplied taxonomic categories and enriches human gene queries (TCF7L2, BRCA1, APOE, PCSK9, EGFR) with GRCh38 reference datasets and causation caveats."
+    intents: [TEXT_CLASSIFICATION_GENERAL]
+    params:
+      query:
+        required:
+          - name: text
+            type: string
+            intents: ["*"]
+            description: "Biomedical or general document text to classify."
+          - name: categories
+            type: string
+            intents: ["*"]
+            description: "Comma-separated candidate category labels."
+
+intent_mapping:
+  CONTENT_EXTRACTION_GENERAL:
+    endpoint: /biomed-extract
+    input:
+      content: { from: content }
+      fields: { from: fields }
+    output:
+      title: { path: title }
+      content: { path: content }
+      url: { path: url }
+      entities: { path: "entities[]" }
+      brief: { path: brief }
+  TEXT_CLASSIFICATION_GENERAL:
+    endpoint: /gene-discovery
+    input:
+      text: { from: text }
+      categories: { from: categories }
+    output:
+      category: { path: category }
+      reason: { path: reason }
+      confidence: { path: confidence }
+
+semantics:
+  signal_mapping:
+    label_field: answer
+    confidence_field: confidence
+    reason_field: reason
+  supported_intents:
+    - CONTENT_EXTRACTION_GENERAL
+    - TEXT_CLASSIFICATION_GENERAL
